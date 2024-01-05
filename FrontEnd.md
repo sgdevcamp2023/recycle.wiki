@@ -67,7 +67,7 @@
 
 ### 제목
 
-`[BE/#티켓이슈번호] 태그: 티켓 제목` 형식으로 제목을 작성합니다.
+`[FE/#티켓이슈번호] 태그: 티켓 제목` 형식으로 제목을 작성합니다.
 
 
 
@@ -114,191 +114,17 @@
 
 
 
-## Merge 규칙
-
-- Merge를 하기 전에는 PR이 필요합니다.
-  - 현재(팀원 2명)인 경우 1개의 approval이 필요합니다.
-  - 새로운 커밋이 추가되면 approval이 다시 필요합니다.
-- Merge 전에 Github Action을 무사히 통과하여야 합니다.
-  - lint
-  - test
-- PR에 코멘트를 모두 확인하고 답을 달아야 합니다.
-
-
 
 ## Branch 전략
 
-BE 팀의 branch는 **be**를 prefix로 가진다.
+FE 팀의 branch는 **fe**를 prefix로 가진다.
 
 기본적인 branch는 아래와 같습니다.
 
-- be
-  - develop
+- fe
+  - dev
   - `#티켓번호-간단설명영어로`
 
-공통 branch로 merge되는 BE 팀의 branch는 be/develop branch 입니다.
+공통 branch로 merge되는 FE 팀의 branch는 fe/dev branch 입니다.
 
 
-
-## 모듈
-
-모듈은 2가지 종류가 있습니다.
-
-1. 모듈
-2. 서버
-
-
-
-모듈은 main 클래스를 가지고 있지 않습니다.
-
-그렇기에 서버 모듈에 포함되어 동작합니다.
-
-
-
-서버 모듈은 main 클래스를 가지고 있습니다.
-
-
-
-## 서버 모듈 패키지 구조 (v1)
-
-```markdown
-server
-|--- config
-|--- domain
-|--- entity
-|--- exception
-|--- support
-|--- web
-```
-
-
-
-### config
-
-해당 서버에 필요한 설정 클래스를 위한 패키지 입니다.
-
-
-
-### domain
-
-```markdown
-domain
-|--- dto
-|--- model
-|--- persistence
-|--- support
-|--- usecase
-|--- util
-```
-
-
-
-#### model
-
-도메인 클래스를 위한 패키지입니다.
-
-
-
-#### persistence
-
-DB 조회를 위한 DAO 클래스를 위한 패키지입니다.
-
-
-
-#### usecase
-
-요청을 처리하는 usecase 클래스를 위한 패키지입니다.
-
-하나의 usecase 클래스는  하나의 도메인 converter를 가집니다.
-
-
-
-### entity
-
-해당 서버에서 사용하는 entity를 위한 패키지입니다.
-
-
-
-### exception
-
-서버 요청/응답간에 발생할 수 있는 예외를 위한 패키지입니다.
-
-
-
-해당 패키지에 속하는 클래스에서 발행하는 예외를 위한 패키지입니다.
-
-
-
-### support 
-
-서버 요청/응답간에 web 패키지가 필요한 클래스를 위한 패키지입니다.
-
-
-
-하위 포함관계 사용하기 위한 처리를 위한 클래스를 위한 패키지 입니다. Ex) converter
-
-support 패키지 아래 하위 포함관계를 기준으로 패키지를 만들어 사용합니다.
-
-````markdown
-ex) web
-|--- support
-|------ usecase
-|------  UseCaseConverter
-````
-
-
-
-### web
-
-```markdown
-web
-|--- controller
-|--- dto
-|--- support
-```
-
-
-
-### controller
-
-controller 클래스를 위한 패키지입니다.
-
-
-
-## 코드 컨벤션
-
-### 린트
-
-린트의 경우 `intellij-java-google-style` 를 사용합니다.
-
-spotless를 활용하여 린트를 적용합니다. 
-
-````
-// be 패키지에서 
-./gradlew spotlessApply
-````
-
-
-
-해당 작업을 커밋마다 적용하려면 아래 `gitExecutableHooks`  task를 수행합니다.
-
-```
-// be 패키지에서 
-./gradlew gitExecutableHooks
-```
-
-
-
-### 개발
-
-#### usecase
-
-하나의 usecase 클래스는  하나의 도메인 converter를 가집니다.
-
-usecase 클래스의 메서드는 execute로 통일합니다.
-
-
-
-#### dao
-
-dao의 클래스는 **repository**로 네이밍합니다.
